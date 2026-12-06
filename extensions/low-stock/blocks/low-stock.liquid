@@ -1,0 +1,51 @@
+{% comment %}
+  Low Stock Counter — app block for product templates.
+  Shows the shopper the REAL inventory left for the variant they picked
+  ("Only X left in stock") with a stock bar — never a fake number: the
+  count comes from the product's public /products/<handle>.js feed.
+  All behaviour lives in assets/low-stock.js; settings are passed through
+  data attributes so the theme editor stays the source of truth.
+{% endcomment %}
+
+<div
+  class="lsc"
+  data-low-stock
+  data-handle="{{ product.handle | escape }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+  data-threshold="{{ block.settings.threshold | default: 5 }}"
+  data-low-message="{{ block.settings.low_message | default: 'Only {count} left in stock — order soon' | escape }}"
+  data-in-stock-message="{{ block.settings.in_stock_message | default: 'In stock' | escape }}"
+  data-out-of-stock-message="{{ block.settings.out_of_stock_message | default: 'Currently out of stock' | escape }}"
+  data-show-bar="{{ block.settings.show_progress_bar }}"
+  data-show-in-stock="{{ block.settings.show_in_stock }}"
+  style="--lsc-accent: {{ block.settings.accent_color | default: '#008060' }};"
+  {{ block.shopify_attributes }}
+>
+  <p class="lsc__message" data-lsc-message hidden></p>
+  <div class="lsc__bar" data-lsc-bar hidden>
+    <span class="lsc__fill" data-lsc-fill></span>
+  </div>
+
+  {% if request.design_mode %}
+    <p class="lsc__hint">Low Stock Counter: on the live store this shows the real stock left for the variant the shopper picks ("Only X left in stock") with a stock bar, only when stock is low. It stays hidden for untracked inventory.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Low Stock Counter",
+  "target": "section",
+  "stylesheet": "low-stock.css",
+  "javascript": "low-stock.js",
+  "settings": [
+    { "type": "range", "id": "threshold", "label": "Low stock threshold (show the counter when stock is at or below this)", "min": 1, "max": 50, "step": 1, "default": 5 },
+    { "type": "text", "id": "low_message", "label": "Low stock message (use {count} for the number left)", "default": "Only {count} left in stock — order soon" },
+    { "type": "text", "id": "in_stock_message", "label": "In stock message (shown only if 'Show in stock' is on)", "default": "In stock" },
+    { "type": "text", "id": "out_of_stock_message", "label": "Out of stock message", "default": "Currently out of stock" },
+    { "type": "checkbox", "id": "show_progress_bar", "label": "Show stock bar", "default": true },
+    { "type": "checkbox", "id": "show_in_stock", "label": "Show 'In stock' when stock is above the threshold", "default": false },
+    { "type": "color", "id": "accent_color", "label": "Accent color (stock bar)", "default": "#008060" }
+  ],
+  "presets": [{ "name": "Low Stock Counter" }]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+/* Low Stock Counter — storefront styles.
+   Accent color comes from the block setting via --lsc-accent. */
+
+.lsc {
+  --lsc-accent: #008060;
+  margin: 0.75rem 0;
+}
+
+.lsc__message {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lsc__message--low {
+  color: #b3261e;
+}
+
+.lsc__message--out {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.lsc__bar {
+  height: 6px;
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.lsc__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lsc-accent);
+  transition: width 0.3s ease;
+}
+
+.lsc__hint {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+}

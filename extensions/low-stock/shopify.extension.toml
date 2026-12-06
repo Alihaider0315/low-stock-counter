@@ -1,0 +1,14 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Low Stock Counter"
+handle = "low-stock"
+type = "theme"
+uid = "low-stock-00000000-0000-4000-8000-000000000001"
+description = "Shows shoppers the real 'Only X left in stock' count with a stock bar for the variant they picked — free, unlimited products, no fake numbers."
+
+  [[extensions.targeting]]
+  target = "section"
+
+  [extensions.capabilities]
+  block_templates = ["product"]

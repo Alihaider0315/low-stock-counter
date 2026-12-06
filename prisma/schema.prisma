@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// Per-shop defaults for the Low Stock Counter storefront block.
+// The theme editor settings on the block itself always win on the storefront;
+// these are the merchant's saved defaults + preferences managed in the admin.
+// The count shown is always the variant's real inventory_quantity from the
+// storefront product feed — the app never invents stock numbers.
+model LowStockSettings {
+  id               String   @id @default(cuid())
+  shop             String   @unique
+  // Show the counter when the selected variant's stock is at or below this.
+  threshold        Int      @default(5)
+  // {count} is replaced with the real number of units left.
+  lowMessage       String   @default("Only {count} left in stock — order soon")
+  inStockMessage   String   @default("In stock")
+  outOfStockMessage String  @default("Currently out of stock")
+  showProgressBar  Boolean  @default(true)
+  showInStock      Boolean  @default(false)
+  // Hex color (e.g. "#008060") used for the stock bar.
+  accentColor      String   @default("#008060")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

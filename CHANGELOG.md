@@ -1,5 +1,18 @@
 # Low Stock Counter — changelog
 
+## 2026-12-06 — Variant-change reliability fix
+
+- Storefront widget `extensions/low-stock/assets/low-stock.js`: the counter
+  now also re-renders when the shopper picks a variant via button/swatch
+  controls (which fire no `change` event) and when the theme rewrites the
+  `?variant=` URL through `history.pushState`/`replaceState` (which fire no
+  event either). Listeners are registered once per page and shared by all
+  blocks; refreshes re-read the cached product feed, so no extra network
+  calls. Before this fix the counter could go stale on swatch-style themes
+  until the page was reloaded.
+- Build-verified: `node --check` + stub harness (history wrap + click
+  watcher fire without error) + `npm run build` PASS.
+
 ## 2026-12-01 — MVP (App #7)
 
 - Theme app extension `extensions/low-stock/`: "Low Stock Counter" block

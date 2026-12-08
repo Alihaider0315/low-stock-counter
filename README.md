@@ -89,11 +89,3 @@ install it on your dev store. Then:
 - Test against several themes (Dawn, Craft, Sense…) and on mobile.
 - Verify the block on product templates with tracked/untracked stock and
   with variant switching.
-
----
-
-## Built by Ali Haider
-
-Senior Full Stack Developer & WordPress expert from Karachi — founder of [Digitrix](https://digitrix.net) and [ToolsVato](https://toolsvato.com). 48+ live projects (24 WordPress/Shopify + 24 JavaScript/MERN), 7 free Shopify apps.
-
-Hire me / see the full portfolio: [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/?utm_source=github&utm_medium=referral)

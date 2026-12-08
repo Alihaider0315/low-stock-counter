@@ -18,9 +18,12 @@
   data-out-of-stock-message="{{ block.settings.out_of_stock_message | default: 'Currently out of stock' | escape }}"
   data-show-bar="{{ block.settings.show_progress_bar }}"
   data-show-in-stock="{{ block.settings.show_in_stock }}"
+  data-show-badge="{{ block.settings.show_selling_fast_badge }}"
+  data-selling-fast-label="{{ block.settings.selling_fast_label | default: 'Selling fast' | escape }}"
   style="--lsc-accent: {{ block.settings.accent_color | default: '#008060' }};"
   {{ block.shopify_attributes }}
 >
+  <span class="lsc__badge" data-lsc-badge hidden></span>
   <p class="lsc__message" data-lsc-message hidden></p>
   <div class="lsc__bar" data-lsc-bar hidden>
     <span class="lsc__fill" data-lsc-fill></span>
@@ -43,6 +46,8 @@
     { "type": "text", "id": "in_stock_message", "label": "In stock message (shown only if 'Show in stock' is on)", "default": "In stock" },
     { "type": "text", "id": "out_of_stock_message", "label": "Out of stock message", "default": "Currently out of stock" },
     { "type": "checkbox", "id": "show_progress_bar", "label": "Show stock bar", "default": true },
+    { "type": "checkbox", "id": "show_selling_fast_badge", "label": "Show 'Selling fast' badge when stock is low", "default": true },
+    { "type": "text", "id": "selling_fast_label", "label": "'Selling fast' badge text", "default": "Selling fast" },
     { "type": "checkbox", "id": "show_in_stock", "label": "Show 'In stock' when stock is above the threshold", "default": false },
     { "type": "color", "id": "accent_color", "label": "Accent color (stock bar)", "default": "#008060" }
   ],

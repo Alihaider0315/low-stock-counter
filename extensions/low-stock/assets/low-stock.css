@@ -6,6 +6,23 @@
   margin: 0.75rem 0;
 }
 
+.lsc__badge {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--lsc-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lsc__badge[hidden] {
+  display: none;
+}
+
 .lsc__message {
   margin: 0;
   font-size: 0.9rem;

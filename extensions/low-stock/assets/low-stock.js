@@ -58,6 +58,7 @@
     var message = root.querySelector("[data-lsc-message]");
     var bar = root.querySelector("[data-lsc-bar]");
     var fill = root.querySelector("[data-lsc-fill]");
+    var badge = root.querySelector("[data-lsc-badge]");
     if (!message) return;
 
     // Untracked inventory: nothing honest to show — hide the block.
@@ -79,6 +80,7 @@
       message.classList.add("lsc__message--out");
       message.classList.remove("lsc__message--low");
       if (bar) bar.hidden = true;
+      if (badge) badge.hidden = true;
       return;
     }
 
@@ -87,6 +89,10 @@
       message.hidden = false;
       message.classList.add("lsc__message--low");
       message.classList.remove("lsc__message--out");
+      if (badge) {
+        badge.textContent = opts.sellingFastLabel;
+        badge.hidden = !opts.showBadge;
+      }
       if (bar && opts.showBar) {
         bar.hidden = false;
         if (fill) fill.style.width = Math.max(4, Math.round((qty / opts.threshold) * 100)) + "%";
@@ -106,6 +112,7 @@
       message.hidden = true;
       if (bar) bar.hidden = true;
     }
+    if (badge) badge.hidden = true;
   }
 
   function initBlock(root) {
@@ -122,6 +129,8 @@
       outOfStockMessage: root.dataset.outOfStockMessage || "Currently out of stock",
       showBar: root.dataset.showBar !== "false",
       showInStock: root.dataset.showInStock === "true",
+      showBadge: root.dataset.showBadge !== "false",
+      sellingFastLabel: root.dataset.sellingFastLabel || "Selling fast",
     };
 
     var productData = null;

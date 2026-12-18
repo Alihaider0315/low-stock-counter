@@ -85,7 +85,7 @@
     }
 
     if (qty <= opts.threshold) {
-      message.textContent = fillMessage(opts.lowMessage, qty);
+      message.textContent = fillMessage(opts.lowMessage, opts.showExactCount ? qty : "a few");
       message.hidden = false;
       message.classList.add("lsc__message--low");
       message.classList.remove("lsc__message--out");
@@ -93,7 +93,7 @@
         badge.textContent = opts.sellingFastLabel;
         badge.hidden = !opts.showBadge;
       }
-      if (bar && opts.showBar) {
+      if (bar && opts.showBar && opts.showExactCount) {
         bar.hidden = false;
         if (fill) fill.style.width = Math.max(4, Math.round((qty / opts.threshold) * 100)) + "%";
       } else if (bar) {
@@ -130,6 +130,7 @@
       showBar: root.dataset.showBar !== "false",
       showInStock: root.dataset.showInStock === "true",
       showBadge: root.dataset.showBadge !== "false",
+      showExactCount: root.dataset.showExactCount !== "false",
       sellingFastLabel: root.dataset.sellingFastLabel || "Selling fast",
     };
 

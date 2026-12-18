@@ -10,6 +10,8 @@ a made-up count (Shopify does not allow fake stock information).
 Built by Ali Haider (Digitrix) from Shopify's official Remix app template.
 App #7 in the Digitrix Shopify portfolio.
 
+- Optional privacy mode: hide the exact number left ("a few" + no stock bar) so competitors cannot read your inventory.
+
 ## Features (MVP)
 
 - **Theme app extension** — `extensions/low-stock/`: a "Low Stock
@@ -89,11 +91,3 @@ install it on your dev store. Then:
 - Test against several themes (Dawn, Craft, Sense…) and on mobile.
 - Verify the block on product templates with tracked/untracked stock and
   with variant switching.
-
----
-
-## Built by Ali Haider
-
-Senior Full Stack Developer & WordPress expert from Karachi — founder of [Digitrix](https://digitrix.net) and [ToolsVato](https://toolsvato.com). 48+ live projects (24 WordPress/Shopify + 24 JavaScript/MERN), 7 free Shopify apps.
-
-Hire me / see the full portfolio: [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/?utm_source=github&utm_medium=referral)

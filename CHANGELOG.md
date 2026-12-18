@@ -1,5 +1,13 @@
 # Low Stock Counter — changelog
 
+## 2026-12-18 — Hide exact count option
+
+- New theme-editor toggle "Show exact number left" (default on). Off =
+  the low-stock message says "a few" instead of the number and the stock
+  bar is hidden, so merchants can show honest urgency without revealing
+  exact inventory levels to competitors.
+- Build-verified: schema JSON valid, `node --check` PASS, `npm run build` PASS.
+
 ## 2026-12-06 — Variant-change reliability fix
 
 - Storefront widget `extensions/low-stock/assets/low-stock.js`: the counter

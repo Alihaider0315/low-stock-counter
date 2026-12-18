@@ -18,6 +18,7 @@
   data-out-of-stock-message="{{ block.settings.out_of_stock_message | default: 'Currently out of stock' | escape }}"
   data-show-bar="{{ block.settings.show_progress_bar }}"
   data-show-in-stock="{{ block.settings.show_in_stock }}"
+  data-show-exact-count="{{ block.settings.show_exact_count }}"
   data-show-badge="{{ block.settings.show_selling_fast_badge }}"
   data-selling-fast-label="{{ block.settings.selling_fast_label | default: 'Selling fast' | escape }}"
   style="--lsc-accent: {{ block.settings.accent_color | default: '#008060' }};"
@@ -45,6 +46,7 @@
     { "type": "text", "id": "low_message", "label": "Low stock message (use {count} for the number left)", "default": "Only {count} left in stock — order soon" },
     { "type": "text", "id": "in_stock_message", "label": "In stock message (shown only if 'Show in stock' is on)", "default": "In stock" },
     { "type": "text", "id": "out_of_stock_message", "label": "Out of stock message", "default": "Currently out of stock" },
+    { "type": "checkbox", "id": "show_exact_count", "label": "Show exact number left (off = \"a few\" and no stock bar, so exact inventory stays private)", "default": true },
     { "type": "checkbox", "id": "show_progress_bar", "label": "Show stock bar", "default": true },
     { "type": "checkbox", "id": "show_selling_fast_badge", "label": "Show 'Selling fast' badge when stock is low", "default": true },
     { "type": "text", "id": "selling_fast_label", "label": "'Selling fast' badge text", "default": "Selling fast" },
